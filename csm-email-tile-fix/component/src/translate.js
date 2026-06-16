@@ -1,0 +1,26 @@
+import { t } from 'sn-translate';
+
+export const INTERNAL = t('Internal');
+export const EXTERNAL = t('External');
+export const LOADING_EMAIL_CONTENT = t('Loading Email Content');
+export const UPDATES = t('updates').toLowerCase();
+export const WORK_NOTE_HEADER_SUMMARY = t('added a work note').toLowerCase();
+export const COMMENT_HEADER_SUMMARY = t('added a comment').toLowerCase();
+export const SENT_EMAIL_HEADER_SUMMARY = t('sent an email').toLowerCase();
+export const RECEIVED_EMAIL_HEADER_SUMMARY = t('received an email').toLowerCase();
+export const ATTACHMENT_HEADER_SUMMARY = t('added an attachment').toLowerCase();
+export const AND = t('and').toLowerCase();
+export const ADDED = t('added').toLowerCase();
+export const CHANGED = t('changed').toLowerCase();
+export const REMOVED = t('removed').toLowerCase();
+export const FROM = t('from').toLowerCase();
+export const TO = t('to').toLowerCase();
+export const TABLE = t('table').toLowerCase();
+export const UPDATE = t('update').toLowerCase();
+export const WORK_NOTES_TITLE = t('Work notes');
+export const ADDITIONAL_COMMENTS_TITLE = t('Additional comments');
+export const EMAIL_SENT_TITLE = t('Email sent');
+export const EMAIL_RECEIVED_TITLE = t('Email received');
+export const ASSIGNED_TO = t('Assigned to');
+export const STATE = t('State');
+export const PRIORITY = t('Priority');
