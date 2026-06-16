@@ -1,5 +1,5 @@
 {
-  "_comment": "REPRESENTATIVE config — DO NOT use verbatim. Generate the canonical now.config.json by scaffolding with the ServiceNow CLI (snc ui-component / now-cli) inside your scoped app, then merge the fields below. The scope, tag, and SDK version must match what the CLI produces for YOUR instance release.",
+  "_comment": "REFERENCE fields only — DO NOT use verbatim. The real file is 'now-ui.json', generated when you run 'snc ui-component project'. Merge the fields below into that generated now-ui.json. The scope, tag, and SDK version must match what the CLI produces for YOUR instance release.",
 
   "name": "x-pcg-csm-email-activity-tile",
   "scopeName": "x_pcg_csm_email_tile",

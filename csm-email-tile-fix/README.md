@@ -15,6 +15,10 @@ shows `Email received` and is left unchanged.
   is a verbatim copy of the stock tile source with **one functional line fixed**,
   then re-point the Activity Stream "Email tile component" slot at it.
 
+> **New to ServiceNow pro-code?** Start with **`GETTING-STARTED.md`** — a
+> calm, click-by-click walkthrough (install the tool → connect → build → deploy
+> → verify). This README is the condensed reference version.
+
 ## Root cause (confirmed from package source)
 
 `sn-csm-custom-activity-tile` is read-only, but its source is readable and
@@ -30,7 +34,7 @@ csm-email-tile-fix/
 ├── README.md                  ← you are here (runbook)
 ├── PATCH.md                   ← the exact one-line change + provenance
 ├── component/
-│   ├── now.config.json        ← representative; merge into CLI-generated config
+│   ├── now-ui.snippet.json    ← reference fields; merge into the generated now-ui.json
 │   ├── package.deps.json      ← deps + full import surface; merge into package.json
 │   └── src/
 │       ├── translate.js                          (verbatim stock source)
@@ -76,13 +80,13 @@ Pick your real scope + tag. The tag is immutable once chosen and must NOT equal
 ### 2. Drop in the source
 - Copy `component/src/translate.js` and the
   `component/src/sn-csm-email-activity-tile/` folder into the scaffold's `src/`.
-- Point the scaffold entry (now.config.json `sourceScript` / `src/index.js`) at
+- Point the scaffold entry (in the generated `now-ui.json`) at
   `sn-csm-email-activity-tile/sn-csm-email-activity-tile.js`.
 - In `sn-csm-email-activity-tile.js`, set `CustomEmail` to your real tag
   (placeholder is `x-pcg-csm-email-activity-tile`). This is the single source of
   truth for the tag.
-- Merge `component/now.config.json` and `component/package.deps.json` into the
-  scaffold's `now.config.json` / `package.json`, pinning dependency versions to
+- Merge `component/now-ui.snippet.json` and `component/package.deps.json` into the
+  scaffold's `now-ui.json` / `package.json`, pinning dependency versions to
   your instance (see probe 2).
 - Optional: paste the stock `_tilestyles.scss` for pixel parity (see file note).
 
