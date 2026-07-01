@@ -1,0 +1,24 @@
+{
+  "_comment": "Dependencies the component source imports. Merge these into the package.json that the ServiceNow CLI scaffold generates. PIN versions to match your instance's now-activity-stream-common (see probes/probe2-registry.md). 'sn-translate' is a platform-provided module alias resolved by the UI Framework build — it is NOT an npm dependency and must NOT be added here.",
+
+  "dependencies": {
+    "@servicenow/ui-core": "^<match-scaffold>",
+    "@servicenow/ui-renderer-snabbdom": "^<match-scaffold>",
+    "@servicenow/now-activity-stream-common": "<PIN to instance version>",
+    "@servicenow/behavior-tooltip": "<PIN to instance version (package bundles 27.3.4)>"
+  },
+
+  "_import_surface": {
+    "from '@servicenow/ui-core'": ["createCustomElement"],
+    "from '@servicenow/ui-renderer-snabbdom'": ["Fragment"],
+    "from '@servicenow/behavior-tooltip'": ["TOOLTIP_ADD_TARGET", "TOOLTIP_REMOVE_TARGET"],
+    "from '@servicenow/now-activity-stream-common'": ["EmailTile", "NewActivityMarker"],
+    "from '@servicenow/now-activity-stream-common/src/components/tiles/ExpandCollapseBehavior'": ["TILE_COLLAPSED_ACTION", "TILE_EXPANDED_ACTION", "forceExpandedPayload"],
+    "from '@servicenow/now-activity-stream-common/src/shared/UXMetrics.js'": ["track"],
+    "from '@servicenow/now-activity-stream-common/src/translations'": ["AUTHOR_LABEL"],
+    "from '@servicenow/now-activity-stream-common/src/components/tiles/tilePropsKeeper'": ["getTileInitialState"],
+    "from 'sn-translate'": ["t (platform-provided, no npm dep)"]
+  },
+
+  "_RISK_deep_src_imports": "TileUtil.js imports DEEP '@servicenow/now-activity-stream-common/src/...' paths. The published package must expose its /src tree for these to resolve. If the scoped registry only ships /dist, run probe2 and use the documented fallback (vendor the few helpers)."
+}

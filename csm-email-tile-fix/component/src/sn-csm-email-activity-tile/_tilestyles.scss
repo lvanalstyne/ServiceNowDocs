@@ -1,0 +1,14 @@
+// Cosmetic styles appended via CustomEmailTile.getStyles() as
+//   `${super.getStyles()} ${styles}`.
+//
+// The base EmailTile.getStyles() already supplies the tile's core styling, so
+// this file only needs whatever CSM-specific tweaks the stock component added.
+// The stock _tilestyles.scss could not be cleanly recovered from the package
+// (it is compiled/inlined in the deployed bundle), so this is intentionally
+// minimal. The bug fix does NOT depend on these styles.
+//
+// For pixel parity with the stock tile, paste the stock _tilestyles.scss
+// contents here (from the sn-csm-custom-activity-tile sources) and rebuild.
+:host {
+	display: block;
+}
